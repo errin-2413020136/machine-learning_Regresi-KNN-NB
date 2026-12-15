@@ -27,7 +27,7 @@ with st.sidebar:
         ],
     )
 
-    st.markdown("### ⚙️ Konfigurasi Training")
+    st.markdown("### Konfigurasi Training")
     test_size = st.slider("Persentase Data Testing (%)", 10, 40, 20, 5) / 100
 
     k_neighbors = 5
