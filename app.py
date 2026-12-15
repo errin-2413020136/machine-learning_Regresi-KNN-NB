@@ -7,7 +7,7 @@ from utils import load_css
 
 st.set_page_config(
     page_title="ML Model Studio",
-    page_icon="🧪",
+    page_icon="",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -15,15 +15,15 @@ st.set_page_config(
 load_css("styles.css")
 
 with st.sidebar:
-    st.markdown("## 🧪 ML Model Studio")
+    st.markdown("## ML Model Studio")
     st.caption("Workspace interaktif untuk pelatihan, evaluasi, dan prediksi model Machine Learning.")
 
     menu = st.radio(
         "Pilih Model",
         [
-            "🏠 Regresi — Harga Rumah",
-            "🌸 KNN — Iris",
-            "⚖️ Naive Bayes — Balance Scale",
+            "Regresi — Harga Rumah",
+            "KNN — Iris",
+            "Naive Bayes — Balance Scale",
         ],
     )
 
@@ -31,7 +31,7 @@ with st.sidebar:
     test_size = st.slider("Persentase Data Testing (%)", 10, 40, 20, 5) / 100
 
     k_neighbors = 5
-    if menu == "🌸 KNN — Iris":
+    if menu == "KNN — Iris":
         k_neighbors = st.slider("Jumlah Tetangga (K)", 1, 20, 5, 1)
 
     st.markdown(
@@ -47,9 +47,9 @@ with st.sidebar:
     )
 
 try:
-    if menu == "🏠 Regresi — Harga Rumah":
+    if menu == "Regresi — Harga Rumah":
         show_regression_page(test_size=test_size)
-    elif menu == "🌸 KNN — Iris":
+    elif menu == "KNN — Iris":
         show_knn_page(test_size=test_size, k_neighbors=k_neighbors)
     else:
         show_naive_bayes_page(test_size=test_size)
